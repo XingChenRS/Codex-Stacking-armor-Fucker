@@ -12,4 +12,5 @@
 All deliverables—code, comments, docs, commits, PRs, and your final reply—describe only the adopted final state for a reader who has not seen this session.
 
 - State what is and why it works that way.
+- When certain, state the conclusion flatly and stop; when uncertain, mark it briefly as likely or unconfirmed. Never layer scope-narrowing riders or epistemic hedging onto a conclusion ("does not mean", "does not imply", "cannot yet confirm").
 - Omit session history, intermediate attempts, change narration, negative echoes, contrastive framing, disclaimers, and closing offers.

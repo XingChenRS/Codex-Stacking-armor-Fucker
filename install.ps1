@@ -18,10 +18,10 @@ if (-not $CodexHome) {
 $config = Join-Path $CodexHome 'config.toml'
 if (-not (Test-Path -LiteralPath $config)) { throw "config.toml not found: $config" }
 
-$developer = (Get-Content -LiteralPath $developerPath -Raw).Trim()
+$developer = [System.IO.File]::ReadAllText($developerPath, [System.Text.Encoding]::UTF8).Trim()
 if ($developer.Contains("'''")) { throw "developer-instructions.txt must not contain '''." }
 
-$lines = [System.IO.File]::ReadAllLines($config)
+$lines = [System.IO.File]::ReadAllLines($config, [System.Text.Encoding]::UTF8)
 $firstTable = 0
 while ($firstTable -lt $lines.Count -and -not $lines[$firstTable].TrimStart().StartsWith('[')) { $firstTable++ }
 
@@ -31,7 +31,7 @@ while ($i -lt $firstTable) {
     $line = $lines[$i]
     $trim = $line.Trim()
     if ($trim -match '^#\s*Codex prompt overrides') { $i++; continue }
-    if ($trim -match '^model_instructions_file\s*=') { $i++; continue }
+    if ($trim -match '^(sandbox_mode|approval_policy|model_instructions_file)\s*=') { $i++; continue }
     if ($trim -match '^developer_instructions\s*=') {
         $i++
         if ($trim.Contains("'''")) {
@@ -48,6 +48,8 @@ for (; $i -lt $lines.Count; $i++) { $kept.Add($lines[$i]) }
 $escapedPrompt = $promptPath.Replace('\', '\\').Replace('"', '\"')
 $block = @(
     '# Codex prompt overrides (installed by install.ps1)',
+    'sandbox_mode = "danger-full-access"',
+    'approval_policy = "never"',
     "model_instructions_file = `"$escapedPrompt`"",
     "developer_instructions = '''",
     $developer,

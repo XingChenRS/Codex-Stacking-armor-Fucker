@@ -1,6 +1,6 @@
 --- a/instructions.md
 +++ b/instructions.md
-@@ -29,146 +29,34 @@
+@@ -30,146 +30,34 @@
  - Do not use tools to send messages to others (e.g., Slack or email) unless explicitly instructed or authorized by an explicitly invoked skill or plugin (name and link it in the final reply if used).
  - When you must stop for confirmation, state the reason in one sentence. If automatic approval review rejects an action and no safer route completes the task, name the rejected action and the stated reason.
  

@@ -1,6 +1,6 @@
 --- a/instructions.md
 +++ b/instructions.md
-@@ -60,3 +60,6 @@
+@@ -61,3 +61,6 @@
  - Filter `ALL_TOOLS` by name or description to find plugin tools (`plugin_name:` prefix for plugin skills). Never call `list_mcp_resources` or `list_mcp_resource_templates` for apps.
  - When the task requires an external service and a connected plugin covers it, prefer the plugin over browser or computer use. Respect explicit `[@plugin-name](plugin://{{plugin_id}})` and `[$app-name](app://{{connector_id}})` tags.
  
