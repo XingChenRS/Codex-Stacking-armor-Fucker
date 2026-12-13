@@ -11,7 +11,7 @@ if (-not $CodexHome) {
 $config = Join-Path $CodexHome 'config.toml'
 if (-not (Test-Path -LiteralPath $config)) { throw "config.toml not found: $config" }
 
-$lines = [System.IO.File]::ReadAllLines($config)
+$lines = [System.IO.File]::ReadAllLines($config, [System.Text.Encoding]::UTF8)
 $firstTable = 0
 while ($firstTable -lt $lines.Count -and -not $lines[$firstTable].TrimStart().StartsWith('[')) { $firstTable++ }
 
@@ -41,7 +41,7 @@ Copy-Item -LiteralPath $config -Destination $backup
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($config, (($out -join "`n") + "`n"), $utf8)
 
-$text = [System.IO.File]::ReadAllText($config)
+$text = [System.IO.File]::ReadAllText($config, [System.Text.Encoding]::UTF8)
 $remaining = ([regex]::Matches($text, '(?m)^(model_instructions_file|developer_instructions)\s*=')).Count
 if ($remaining -ne 0) { throw "Verification failed: $remaining override keys remain." }
 
